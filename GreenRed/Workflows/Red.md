@@ -55,14 +55,7 @@ Map out the behavior space using Given-When-Then:
 
 ### Behavior-to-Proof Map
 
-Keep a compact table in the test handoff; use existing requirement IDs or short local labels:
-
-| Behavior / invariant | Source | Surface / public boundary | Required / forbidden outcome | Test or check | Result / evidence |
-|---|---|---|---|---|---|
-
-Map only behavior in scope. Reuse a supplied spec or proof map; record unresolved decisions rather than inventing product policy. For shared behavior, include affected surfaces (such as web, API, or worker) and identify differences explicitly. A boundary test proves that boundary, not every other surface. Mark unavailable checks as blocked or not run; give a reason for non-applicable checks. Keep this table in the response or existing task artifact; no new reporting infrastructure is required.
-
-Source: Agentic Coding School, [What Makes a Good Spec](https://www.agenticcoding.school/v/AncgXp2w) and [Invariants and Surfaces](https://www.agenticcoding.school/v/dzAJazOC), retrieved 2026-10-28.
+Use the [shared behavior-to-proof map](../../TestDriven/Rules/BehaviorToProof.md) once per task. Reuse any supplied map when handing off. If the reference is unavailable, pair each in-scope behavior and its source with its public surface, required or forbidden result, check and observed evidence. Flag unresolved policy and untested surfaces.
 
 ### Step 3: Write Failing Tests
 

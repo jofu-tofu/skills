@@ -10,6 +10,8 @@ Release candidate with purpose-first outcomes, contribution mapping, experiment 
 
 ## Workflow Routing
 
+SkillForge owns decisions about a reusable skill's scope and readiness. Use Science to distinguish competing explanations when the cause is unclear. Use a verified evaluation runner for repeated trials. Require the declared cases, observed executions, transcripts and mandatory outcomes to agree before accepting a result. A suite average alone cannot establish readiness. Standalone benchmarking stays with the evaluation runner.
+
 Keep ownership of creation and updates in the main session. Use [session handoffs](Procedures/SessionHandoffs.md) when work crosses sessions. The handoff preserves the next action and evidence, and the coordinator removes it once the task is complete.
 
 When a workflow is matched, read its file and follow the steps within it.

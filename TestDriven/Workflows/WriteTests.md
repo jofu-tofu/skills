@@ -1,6 +1,6 @@
 # WriteTests Workflow
 
-> **Trigger:** "write tests", "add tests", "test this", "how do I test"
+> **Trigger:** Plan tests or implement a change using TDD.
 
 Help developers write high-quality tests for new or existing code. Applies TestDriven principles to produce tests that survive refactoring.
 
@@ -34,6 +34,8 @@ Answer these four questions:
 
 ### Step 0: Preserve the requested scope
 
+Delegate requests to add tests alone to GreenRed once. If unavailable, apply the following scope limits locally. Stop after a plan for advice-only requests.
+
 Choose the objective before applying the red/green/refactor sequence. Characterization captures current observable behavior, including known defects, without silently correcting production. A tests-only request may add expected-red tests for desired behavior but does not authorize implementation or refactoring. Run Steps 3–4 only when the task includes those production changes. Report expected-red, preserved-pass, unavailable and not-run evidence separately; do not claim a full TDD cycle when only tests were requested. For authorized new-feature TDD, retain the complete sequence below.
 
 ### Step 1: Identify What to Test
@@ -64,14 +66,7 @@ class UserService:
 
 ### Behavior-to-Proof Map
 
-Keep a compact table in the test handoff; use existing requirement IDs or short local labels:
-
-| Behavior / invariant | Source | Surface / public boundary | Required / forbidden outcome | Test or check | Result / evidence |
-|---|---|---|---|---|---|
-
-Map only behavior in scope. Reuse a supplied spec or proof map; record unresolved decisions rather than inventing product policy. For shared behavior, include affected surfaces (such as web, API, or worker) and identify differences explicitly. A boundary test proves that boundary, not every other surface. Mark unavailable checks as blocked or not run; give a reason for non-applicable checks. Keep this table in the response or existing task artifact; no new reporting infrastructure is required.
-
-Source: Agentic Coding School, [What Makes a Good Spec](https://www.agenticcoding.school/v/AncgXp2w) and [Invariants and Surfaces](https://www.agenticcoding.school/v/dzAJazOC), retrieved 2026-10-28.
+Use the [shared behavior-to-proof map](../Rules/BehaviorToProof.md) once per task. Reuse any supplied map when handing off. If the reference is unavailable, pair each in-scope behavior and its source with its public surface, required or forbidden result, check and observed evidence. Flag unresolved policy and untested surfaces.
 
 ### Step 2: Write Failing Tests First (Red)
 

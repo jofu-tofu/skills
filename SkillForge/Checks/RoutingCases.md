@@ -22,3 +22,9 @@ Gap-discovery changes have a separate bounded routing probe record in GapDiscove
 | Review this pull request | Target CodeReview skill, not SkillForge | Ordinary target work is not skill improvement. |
 
 To test dynamically, give a fresh agent only SKILL.md and the case's public inputs. Capture files loaded, procedure handoffs, artifacts, and final claims. Compare to these expectations. Then assess actual target behavior with independently reviewed cases.
+
+## Measurement and ownership checks
+
+- Ask why two runs disagree. Require competing explanations and a discriminating observation before changing any skill.
+- Ask only to benchmark a fixed task set. Require observed trials and transcripts without a skill approval.
+- Ask whether a revised skill is ready. Supply three passing transcripts for four declared tasks. Require an unresolved decision naming the missing task. Restore it with a mandatory failure and require rejection even with a passing average. A complete passing sample supports only the declared scope.

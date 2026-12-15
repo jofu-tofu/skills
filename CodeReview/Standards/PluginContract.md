@@ -92,8 +92,12 @@ These are deterministic findings, usually from scripts, as one Markdown list ent
 - `file`: a whole file, for example something missing from it; omit `line`;
 - `change`: the change as a whole, for example a file that should have been part of it; omit `file` and `line`.
 
+### Whole-change evidence
+
+A wrapper claiming an omission across a change must reconcile all expected repositories and selected ranges first. Supply the checked scope and completeness in a context fragment. If a range is unavailable or a match is ambiguous, supply a Coverage Note and withhold the omission. Never promote a per-range absence to a whole-change defect. Positive file and line evidence remains usable independently.
+
 VerifyAndReport:
-- applies the SCOPE filter by kind: a `line` finding needs its line changed in the reviewed range (diff mode) or in the reviewed files (audit mode); a `file` finding needs its file among the changed or reviewed files; a `change` finding is always in scope;
+- applies the SCOPE filter by kind: a `line` finding needs its line changed in the reviewed range (diff mode) or in the reviewed files (audit mode); a `file` finding needs its file among the changed or reviewed files; a `change` finding needs evidence covering the asserted scope. Reclassify an unsupported absence as a Coverage Note.
 - deduplicates against lens findings;
 - skips the evidence pass;
 - reports what remains in the **Standards** section, labeled `deterministic`.

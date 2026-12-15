@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-22T18:48:06.915Z",
+  "generated": "2026-12-15T18:02:02.868Z",
   "totalSkills": 18,
   "alwaysLoadedCount": 1,
   "deferredCount": 17,
@@ -102,9 +102,9 @@
     "testdriven": {
       "name": "TestDriven",
       "path": "TestDriven/SKILL.md",
-      "fullDescription": "Test-driven development philosophy and smart testing methodology. USE WHEN writing tests OR designing test strategy OR refactoring code with tests OR reviewing test quality OR discussing TDD OR characterization testing OR catching regressions OR tests keep breaking after refactoring OR AI refactored code OR AI generated tests OR testing async code OR testing microservices OR testing LLM output OR mutation testing OR stub vs mock OR contract testing OR too many mocks OR isolate side effects OR code hard to test OR functional core imperative shell. Contains 11 core principles from authoritative sources for writing tests that survive refactoring.",
+      "fullDescription": "Test-driven development philosophy and smart testing methodology. Own strategy, diagnosis and authorized implementation cycles. USE WHEN implementing with TDD OR designing test strategy OR refactoring code with tests OR reviewing test quality OR discussing TDD OR planning characterization coverage OR catching regressions OR tests keep breaking after refactoring OR AI refactored code OR AI generated tests OR testing async code OR testing microservices OR testing LLM output OR mutation testing OR stub vs mock OR contract testing OR too many mocks OR isolate side effects OR code hard to test OR functional core imperative shell. Contains 11 core principles from authoritative sources for writing tests that survive refactoring.",
       "triggers": [
-        "writing",
+        "implementing",
         "tests",
         "designing",
         "test",
@@ -115,7 +115,6 @@
         "quality",
         "discussing",
         "tdd",
-        "characterization",
         "testing",
         "catching",
         "regressions",
@@ -267,7 +266,7 @@
     "greenred": {
       "name": "GreenRed",
       "path": "GreenRed/SKILL.md",
-      "fullDescription": "Behavior-focused test writing with two modes — Green (characterize existing code with passing tests) and Red (specify new behavior with failing tests). USE WHEN green red OR greenred OR characterize behavior OR behavior tests OR write failing tests OR lock behavior OR test the interface OR IO contract tests OR test before implementing OR capture behavior.",
+      "fullDescription": "Behavior-focused test writing with two modes — Green (characterize existing code with passing tests) and Red (specify new behavior with failing tests). Own tests-only edits. USE WHEN write tests OR add tests OR tests only OR green red OR greenred OR characterize behavior OR behavior tests OR write failing tests OR lock behavior OR test the interface OR IO contract tests OR test before implementing OR capture behavior.",
       "triggers": [
         "green",
         "red",
@@ -283,7 +282,9 @@
         "contract",
         "before",
         "implementing",
-        "capture"
+        "capture",
+        "add",
+        "only"
       ],
       "workflows": [
         "Green",

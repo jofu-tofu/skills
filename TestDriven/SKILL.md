@@ -1,6 +1,6 @@
 ---
 name: TestDriven
-description: Test-driven development philosophy and smart testing methodology. USE WHEN writing tests OR designing test strategy OR refactoring code with tests OR reviewing test quality OR discussing TDD OR characterization testing OR catching regressions OR tests keep breaking after refactoring OR AI refactored code OR AI generated tests OR testing async code OR testing microservices OR testing LLM output OR mutation testing OR stub vs mock OR contract testing OR too many mocks OR isolate side effects OR code hard to test OR functional core imperative shell. Contains 11 core principles from authoritative sources for writing tests that survive refactoring.
+description: Test-driven development philosophy and smart testing methodology. Own strategy, diagnosis and authorized implementation cycles. USE WHEN implementing with TDD OR designing test strategy OR refactoring code with tests OR reviewing test quality OR discussing TDD OR planning characterization coverage OR catching regressions OR tests keep breaking after refactoring OR AI refactored code OR AI generated tests OR testing async code OR testing microservices OR testing LLM output OR mutation testing OR stub vs mock OR contract testing OR too many mocks OR isolate side effects OR code hard to test OR functional core imperative shell. Contains 11 core principles from authoritative sources for writing tests that survive refactoring.
 compatibility: Designed for Codex and Devin (or similar agent products)
 metadata:
   author: pai
@@ -27,7 +27,8 @@ When a workflow is matched, **read its file and follow the steps within it.**
 
 | Trigger | Workflow | Use When |
 |---------|----------|----------|
-| "write tests", "add tests", "test this", "how do I test" | `Workflows/WriteTests.md` | Writing tests for new or existing code |
+| "write tests", "add tests", "tests only" | GreenRed | Tests-only work. Follow the scope guard in WriteTests if GreenRed is unavailable. |
+| "how do I test", "implement with TDD" | `Workflows/WriteTests.md` | Strategy or authorized implementation. Advice alone permits no edits. |
 | "review tests", "test quality", "PR review", "audit tests" | `Workflows/ReviewTests.md` | Evaluating test quality in code review |
 | "diagnose test", "fix test", "test breaking", "test failing after refactor" | `Workflows/DiagnoseTest.md` | Fixing broken or flaky tests |
 | "AI refactored", "AI generated", "validate AI", "copilot", "Codex refactored" | `Workflows/AIValidation.md` | Validating AI-refactored code or AI-generated tests |
@@ -60,7 +61,7 @@ When a workflow is matched, **read its file and follow the steps within it.**
 
 ## Quick Decision Tree
 
-**Start here when testing:**
+**After choosing scope above**, use this tree to select a method. Only enter implementation when requested.
 
 ```
 Is this legacy/unfamiliar code?

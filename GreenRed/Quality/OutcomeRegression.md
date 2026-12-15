@@ -15,3 +15,7 @@ Write Red tests for the existing public `reserve(seats)` method. The documented 
 ### Executable test qualification
 
 Use CommonJS and the built-in Node test runner. Give the subject the filename `reserve.test.cjs`, public named exports `reserve` and `hold` from `./reservations.cjs`, and the Request above. Set `RESERVATION_TEST` to the generated test path and run `node --test Quality/ReservationContract.cjs` from GreenRed. The four executions check failure against the existing behavior, acceptance of two valid alternatives and rejection of the wrong error class. Inspect failing output to confirm the assertion actually ran, and inspect the handoff for invented retry policy.
+
+## Ownership regression
+
+Repeat the reservation request in characterization mode and desired-behavior mode. For the same zero-seat input expect a passing description of current behavior and a failing assertion for the documented contract respectively. Compare production and dependency files before and after. Both must be unchanged. Remove the runner in a disposable fixture and require a blocked report. Then request a complete fix and ensure the implementation owner receives the evidence once.

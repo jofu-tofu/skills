@@ -98,6 +98,8 @@ SelectDimensions picks lenses by what the change touches as well as by its size,
 
 ## Plug-in Contract
 
+The wrapper owns domain selection, scope reconciliation and external evidence. Consume its resolved scope once. Keep any narrower comparison objective through verification and reporting. Never restart the wrapper or expand a fidelity-only check into a general audit. When a prerequisite is missing, identify the missing evidence under Coverage.
+
 A wrapper skill adds a domain without changing this skill. It passes `--plugin <manifest>` with four optional, file-only inputs: standards dimension directories, per-lens addenda (200 words or fewer), context fragments, and external findings. A plug-in can't add a lens. See `Standards/PluginContract.md`.
 
 ## Examples

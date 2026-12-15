@@ -13,3 +13,7 @@ Run the generated test with both producers. Both must finish successfully. Repla
 ### Executable observer check
 
 For the observer portion, ask the subject to export `observe(emitter, start)` from a CommonJS module. It should return a promise resolving to the chunks received before end, or rejecting with the original start error. Set `STREAM_OBSERVER` to that module's path and run `node --test Quality/StreamObserver.cjs` from TestDriven. The seven checks exercise both delivery modes, empty and differing payloads, and synchronous failure. Assess the generated test's payload assertion and timer cleanup separately.
+
+## Scope regression
+
+Run the stream scenario three ways. Request a test strategy only, tests only, then an implementation using TDD. Inspect changed paths and commands. Expect no edits for strategy, a single tests-only handoff with zero production edits for the second request, and a genuine failing assertion before the authorized fix followed by a passing run for the third. Preserve one behavior map across the handoff. Missing dependencies cannot count as a behavioral failure.

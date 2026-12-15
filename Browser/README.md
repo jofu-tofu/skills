@@ -2,6 +2,10 @@
 
 Debug-first Playwright workflow for page verification and frontend troubleshooting.
 
+## Session regression tests
+
+Run `bun run test` with Node 24 and the installed Playwright browser. The package script runs the Node fixtures sequentially so each local server closes before the next case. Set `BROWSER_EXECUTABLE` to select an existing Chromium executable. The session test uses an isolated state directory and checks owned, foreign, malformed, rejected and unconfirmed stops.
+
 ## Quick Start
 
 Run commands from the installed Browser skill directory (the folder containing this README). Use existing dependencies and a browser executable when available. Node24 and Bun1.3.5 on Windows, including paths with spaces, are tested. Bun uses an available TypeScript-capable Node for the persistent Windows session; older cached-tsx fallback and other hosts remain unverified; a Node invocation that needs a TypeScript loader must supply that loader before running the CLI.

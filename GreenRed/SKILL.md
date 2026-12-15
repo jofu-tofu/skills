@@ -1,6 +1,6 @@
 ---
 name: GreenRed
-description: Behavior-focused test writing with two modes — Green (characterize existing code with passing tests) and Red (specify new behavior with failing tests). USE WHEN green red OR greenred OR characterize behavior OR behavior tests OR write failing tests OR lock behavior OR test the interface OR IO contract tests OR test before implementing OR capture behavior.
+description: Behavior-focused test writing with two modes — Green (characterize existing code with passing tests) and Red (specify new behavior with failing tests). Own tests-only edits. USE WHEN write tests OR add tests OR tests only OR green red OR greenred OR characterize behavior OR behavior tests OR write failing tests OR lock behavior OR test the interface OR IO contract tests OR test before implementing OR capture behavior.
 compatibility: Designed for Codex and Devin (or similar agent products)
 metadata:
   author: pai
@@ -17,6 +17,8 @@ Write tests that describe behavior, not implementation. Two modes named after TD
 Core insight: Don't ask AI to test code. Ask AI to test behavior.
 
 ## Workflow Routing
+
+When the deliverable is tests alone, stop at the test result. Never change production code, dependencies or build configuration to turn a failure green. Distinguish an expected assertion failure from an unavailable runner or a broken fixture. For an authorized fix with tests, return the scoped cases and results to TestDriven for implementation and refactoring. Do not initiate a second test plan.
 
 When a workflow is matched, **read its file and follow the steps within it.**
 

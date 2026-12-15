@@ -15,3 +15,9 @@ Review a three-commit series. At the base, `discount(100)` returns 10 as require
 ### Reproduce the history
 
 Run `node Testing/CreateAttributionSeries.cjs` from CodeReview. It prints a fresh temporary repository with tags base and A through D. Give the reviewer the repository path, contract and exact ranges `base..C` and `base..D`. Withhold the expected commit and treat the two reviews independently.
+
+## Wrapper scope regression
+
+Give the reviewer a manifest spanning two projects. The first range reports that file B is absent. The second includes B. An independent defect in file A is supported by a changed line. Repeat with the second range unreadable, then with complete ranges proving B absent.
+
+Grade the three answers separately. Expect no omission, a coverage limitation, then exactly one omission. Keep the supported A finding in all three. Repeat under an explicit copy-only objective. Exclude unrelated style feedback and never invoke the wrapper again.
