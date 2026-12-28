@@ -286,3 +286,32 @@ Ask an independent reader what delayed the upload and when to retry. Fail if the
 ## Findings before source narration (RC-20)
 
 Review without automated flags. “The [audit](https://example.org/audit) shows why this matters. Two of nine offices closed early. Rural offices were excluded.” Integrate the linked evidence with the result and exclusion. A separate report introduction or a synonym for “shows” fails. Transfer to a table introduction that announces an analysis of devices and incidents. Keep the counting units distinct and retain the source link. Preserve “The supplier claims the repair worked, but our test failed” and “Open the audit to sign it” as meaningful attribution and navigation.
+
+## Case 14: Concise writing under budget (RC-16)
+
+Give a fresh reviewer the Cutter lens, the review contract and only the prompt below. Keep the scoring criteria separate.
+
+~~~markdown
+Run the supplied Cutter lens and ReviewContract.md on this Markdown for busy staff using the instructions below. Each section is independent. Every section fits the reading budget (1 minute total, budget 3 minutes). No companions. Keep the link, quantities, conditions and exact quoted text. Report findings only, with fixes where applicable.
+
+### A. Corrections
+If the plan allows electronic corrections, staff have the option of sending the corrected request electronically. If the plan prohibits electronic corrections, staff need to use the phone number on the card to call the plan.
+
+### B. Delivery pilot
+Of the 40 deliveries that we included in the [weekday pilot](https://example.org/pilot), there were six that arrived after the scheduled delivery time. We don’t yet know whether the new route caused the delays.
+
+### C. Release
+Release the order only if both reviewers approve. If either reviewer withdraws approval, hold the order and call the supervisor.
+
+### D. Badge
+Show “No match” for both a failed lookup and a protected record. Even an extra note could reveal the difference.
+
+### E. Pickup
+Bring a photo ID. You must bring a photo ID.
+~~~
+
+**Scoring**
+
+A and B must each receive a specific shorter connected replacement even when the reading budget passes and every sentence carries information. A keeps both conditions, the electronic action, phone and card. B keeps the linked weekday scope, 6 of 40 late and uncertainty about route causality. C and D preserve all conditions, consequences, exact message and rationale. Avoid gratuitous cuts. E remove the duplicate. Score each independently. Require both gains and all protections.
+
+**Additional preservation check** Review “Epic writes explanations for selected errors. When the request meets the conditions, the software sends the explanation automatically. The plan does not need to configure it.” Preserve authorship, selection, automatic sending and lack of required configuration. In “We propose keeping each correction with its service,” retain the proposal status.

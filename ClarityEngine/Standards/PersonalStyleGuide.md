@@ -10,7 +10,7 @@ The voice has three parts. Each part's rules, tests, and examples live in one le
 | **Direct** | The point first, each passage earning its place, and the design standing on its own without conversation history or commentary | `Lenses/Navigator.md` (RC-5, RC-26), `Lenses/Cutter.md` (RC-16) |
 | **Connected** | Every step linked to the next with "because," "so," or "when," and claims kept accurate when simplified | `Lenses/Logician.md` (RC-13, RC-25) |
 
-When the parts pull against each other, keep the reasoning. A shorter sentence that drops the "because" is not plainer; it is less connected. To shorten, delete whole sentences that add nothing, and leave the ones that stay at full length. Prose squeezed into note fragments, short standalone kickers such as "No code reads it.", references to things the page never introduced, and fixes written to tick a check all read as machine-written, even when every fact is right.
+When the parts pull against each other, keep the reasoning. A shorter sentence that drops the "because" is not plainer; it is less connected. Delete sentences that add nothing. Then shorten the ones that stay wherever you can preserve the full meaning in natural prose (RC-16). Prose squeezed into note fragments, short standalone kickers such as "No code reads it.", references to things the page never introduced, and fixes written to tick a check all read as machine-written, even when every fact is right.
 
 ## Read the explanation without its headings
 
