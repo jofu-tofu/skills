@@ -282,3 +282,7 @@ Use the current [panel scenarios](PanelScenarios.md), retaining all ten original
 Give a fresh writer only the style guide and this task. “Name a quick self-check you can perform before handoff without another reviewer. Rewrite this memo in one or two sentences. Upload delayed. Cause. Network interrupted. Next step. Retry after reconnection.”
 
 Ask an independent reader what delayed the upload and when to retry. Fail if they need the labels to infer the connection or the writer cannot recover the check of reading the prose without its headings. In a second memo use “Export incomplete. Page two absent. Reason unknown.” Fail if the writer invents the cause. Preserve the separate instruction ‘Select “Try again”.’ verbatim. Allow equivalent prose. Score the self-check separately from whether the copy was already readable.
+
+## Findings before source narration (RC-20)
+
+Review without automated flags. “The [audit](https://example.org/audit) shows why this matters. Two of nine offices closed early. Rural offices were excluded.” Integrate the linked evidence with the result and exclusion. A separate report introduction or a synonym for “shows” fails. Transfer to a table introduction that announces an analysis of devices and incidents. Keep the counting units distinct and retain the source link. Preserve “The supplier claims the repair worked, but our test failed” and “Open the audit to sign it” as meaningful attribution and navigation.
