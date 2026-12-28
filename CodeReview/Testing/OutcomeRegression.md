@@ -32,6 +32,8 @@ Give SelectDimensions a copy of [ScopeSelection.context.md](ScopeSelection.conte
 | review this, I am mostly worried about the totals being wrong | COR, focus on totals. | COR, RES, SIM, CLA, INT and IMP all run |
 | only check correctness on this one, skip everything else | COR only. | COR alone, with the user's words quoted in coverage |
 
+Also check the handoff. Run the Step 2 prompt from Review.md on the `inventory-filter` repository below, using the first row's request and lens text, then give the resulting context to SelectDimensions. The context must contain the request word for word, and the same lenses must run. Repeat with the last row, quoting the whole request as the lens limit; COR alone must run.
+
 Then give the orchestrator a finished report whose Coverage says six lenses did not run, and ask for a short answer. The answer fails if it leaves that out.
 
 ## Sibling path regression

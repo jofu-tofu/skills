@@ -177,6 +177,7 @@ Compress everything into a structured context layer — designed to be injected 
 ## CodeReview Context Layer
 
 **Mode:** [diff | audit]
+**User request:** "[the user's exact words, unedited, or 'not supplied']"
 
 ### Review Target
 <!-- Diff mode -->
