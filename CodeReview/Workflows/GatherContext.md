@@ -6,7 +6,7 @@
 
 **Input:**
 - Review target: commit range (diff mode) or target path (audit mode)
-- Requested lenses: any `/SkillName` arguments from user
+- Requested lenses: any `/SkillName` arguments or explicit lens limits from the user, in their own words
 - Review mode: diff or audit (Series and ReReview runs are diff mode with extra sections, see below)
 - Plug-in manifest: path to `plugin.json`, or `none` (format: `../Standards/PluginContract.md`)
 
@@ -237,7 +237,7 @@ Compress everything into a structured context layer — designed to be injected 
 _(series review only)_ [Per-commit entries from Step 1]
 
 ### Requested Lenses
-[Skill names passed as arguments, or "none — dimensions constructed from fingerprint + discovered context only"]
+[The user's exact words that name or exclude lenses, in quotes, or "none — dimensions constructed from fingerprint + discovered context only". Put a topic they emphasized under Intent. Never add a restriction the user did not state.]
 
 ### Dimension Signals
 [Based on the change fingerprint + review context sources, list the natural dimension partitions:]

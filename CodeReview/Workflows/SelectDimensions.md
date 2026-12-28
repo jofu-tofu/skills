@@ -48,7 +48,9 @@ Read the `context.md` file provided as input. Extract:
 
 3. **STR (Structure)** runs for diffs of 50+ lines, when new files or modules are created, when changes span 3+ directories, or when module boundaries or index files change. In audit mode, include STR for an architecture/ownership concern or general module-health audit even when all files are small and unchanged. Also select STR when the ordinary caller trace identifies a changed ownership boundary or an unresolved caller obligation, even in a small diff. Respect an explicitly narrower audit scope and the ReReview override.
 
-4. These are signals for judgment, not rigid triggers. When the context suggests a lens's concern without matching a listed signal exactly, include the lens and say why.
+4. **Only the user can narrow the review.** Compare Requested Lenses with the user request quoted in context.md. Drop lenses only when the user's own words exclude them, such as "only check correctness". A lens list written by a caller or wrapper, or a topic the user cares most about, sets emphasis: run the full selection and give that topic to the matching lens. When the user did narrow it, quote their words in `coverage`.
+
+5. These are signals for judgment, not rigid triggers. When the context suggests a lens's concern without matching a listed signal exactly, include the lens and say why.
 
 ## Step 4: Select Standards Dimensions
 

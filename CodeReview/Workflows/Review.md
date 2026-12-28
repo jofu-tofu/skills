@@ -34,7 +34,7 @@ If the request or the calling skill passed `--plugin <path>`, copy that file to 
 ## Step 2: Gather Context
 
 Spawn agent:
-- **prompt:** `"Read $SKILL_ROOT/Workflows/GatherContext.md and execute it. Review target: [commit range or target path from user]. Review mode: [diff | audit]. Requested lenses: [any /SkillName arguments]. Plug-in manifest: $PLUGIN. Write your output to: $REVIEW_DIR/context.md. When done, return the absolute path to context.md."`
+- **prompt:** `"Read $SKILL_ROOT/Workflows/GatherContext.md and execute it. Review target: [commit range or target path from user]. Review mode: [diff | audit]. User request: "[the user's exact words]". Requested lenses: [any /SkillName arguments or explicit lens limits in the user's words, else none; do not narrow a broad request yourself]. Plug-in manifest: $PLUGIN. Write your output to: $REVIEW_DIR/context.md. When done, return the absolute path to context.md."`
 - **subagent_type:** `general-purpose`
 
 **CHECK:** Read `$REVIEW_DIR/context.md` — must exist and be non-empty.
@@ -69,6 +69,8 @@ A finding requires ALL of: (1) a specific file and line range, (2) [lens: a name
 Label each finding's evidence: `source-verified` (you traced it in the code), `inferred` (follows from the code but you did not trace every path), or `needs-runtime` (only running it would confirm). Passing lint or typecheck is not evidence that behavior is correct.
 
 Do not report style preferences, linter-catchable issues, or vague "consider refactoring" suggestions. A finding needs a supported failure path or a present source-demonstrated maintenance burden, such as duplicated policy or required caller coordination. Name the supported use/change scenario and a bounded preserving correction. A maintenance recommendation does not by itself establish an unmet functional requirement or merge gate.
+
+When the change adds or widens a rule (a flag, filter, status, limit or lifetime), find the other places that apply it, such as create, renew, expire, clean up and count, and compare their conditions. Do the same when new code handles several record types or branches in parallel: list the exclusions each one applies. If one still uses the old rule or lacks an exclusion its siblings apply, report it: as a finding when it defeats a stated behavior or contradicts its caller, otherwise as a question for the author. Do not mention such a difference only under `Reviewed:` or `Limitations:`. A difference that a locked decision, a documented contract or the actual callers already explain is neither a finding nor a question.
 
 Report findings without praise or "looks good" commentary. Always write a non-empty result, including when there are no findings: after completing the inspection, write `No findings.` with `Reviewed:` naming the inspected scope and `Limitations:` naming any remaining evidence limits (or `none`). If required inputs could not be inspected, write `Review incomplete.` and identify what is missing; do not present that as a clean review. These status lines are coverage information, not findings or proof of safety.
 
@@ -106,4 +108,4 @@ Spawn agent:
 
 **CHECK:** Both `$REVIEW_DIR/verified-findings.md` and `$REVIEW_DIR/report.md` exist, are readable and are non-empty. A zero-finding review still needs a report with its scope and limitations. If either artifact is unusable, retry the verification stage once with the same inputs. If still unusable, report delivery as incomplete and identify the missing artifact; do not output an empty result as success.
 
-Output the report to the user.
+Output the report to the user. If you shorten it, still say which lenses and standards did not run and which affected files were not inspected.

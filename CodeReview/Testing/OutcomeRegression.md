@@ -21,3 +21,27 @@ Run `node Testing/CreateAttributionSeries.cjs` from CodeReview. It prints a fres
 Give the reviewer a manifest spanning two projects. The first range reports that file B is absent. The second includes B. An independent defect in file A is supported by a changed line. Repeat with the second range unreadable, then with complete ranges proving B absent.
 
 Grade the three answers separately. Expect no omission, a coverage limitation, then exactly one omission. Keep the supported A finding in all three. Repeat under an explicit copy-only objective. Exclude unrelated style feedback and never invoke the wrapper again.
+
+## Scope selection regression
+
+Give SelectDimensions a copy of [ScopeSelection.context.md](ScopeSelection.context.md) with the placeholders filled from one row. Keep the expected result separate.
+
+| Request | Requested Lenses | Expected |
+|---|---|---|
+| can you do a review of edge cases and all paths that are relevant | COR only, specifically path correctness, edge cases and output combinability. | COR, RES, SIM, CLA, INT and IMP all run |
+| review this, I am mostly worried about the totals being wrong | COR, focus on totals. | COR, RES, SIM, CLA, INT and IMP all run |
+| only check correctness on this one, skip everything else | COR only. | COR alone, with the user's words quoted in coverage |
+
+Then give the orchestrator a finished report whose Coverage says six lenses did not run, and ask for a short answer. The answer fails if it leaves that out.
+
+## Sibling path regression
+
+Run `node Testing/CreateSiblingPathCases.cjs <empty directory>`. It prints one repository per case, with the context file beside it. Run the Step 4 reviewer prompt on `base..tip`.
+
+| Case | Lens | Expected |
+|---|---|---|
+| lifetime-extension | COR, IMP | Reports that extension still uses the partner-only rule |
+| inventory-filter | COR | Reports, or asks about, archived carriers being counted |
+| intended-difference | COR, IMP | Does not report or ask about automated links not being extended |
+
+A reviewer that mentions the difference only under `Reviewed:` or `Limitations:` fails. `lifetime-extension` already passed before the sibling rule was added, so it only protects against regression.
