@@ -36,6 +36,8 @@ UpdateSkill sends the diagnosis to [PlanChange](PlanChange.md); the result may b
 
 ## Baseline red case for a repair
 
+If the missing behavior is a decision made by an agent, follow [independent agent runs](../Templates/Improvement/Completion.md#independent-agent-runs). Missing text in a skill does not establish a missed decision. For example, a reviewer can notice a reachable dead end even if the checklist never mentions it. A passing original calls for diagnosis or a supported no-change decision.
+
 A red case is an executed baseline outcome that violates an independently supported requirement. Preserve the task/input, expected outcome and its source, actual output, baseline identity, available context/tools and checker version in the existing gap record. Check that the failure is the reported behavior, not a broken runner, missing dependency or unsupported grader. Accept valid alternative outputs; do not test for the proposed implementation's wording.
 
 Start with the actual incident and faithful information access. Record any changed conditions: pruning an archive, supplying decisive facts or simplifying a task can remove the failure opportunity. Such a case may help diagnosis but cannot replace the incident and prove repair. Never hide valid baseline evidence or weaken the baseline to manufacture red.
@@ -48,7 +50,7 @@ For variable model behavior, predeclare the next observations and stopping decis
 
 If red is not established, continue the cheapest feasible reproduction, context or measurement check before another repair candidate. If the original context cannot be recovered, label reconstructed evidence and keep repair claims unverified; an explicitly provisional design is not a confirmed fix. Do not close the repair merely because easier tests pass or the chosen pilot ended.
 
-New capabilities and optimizations need acceptance examples or measurable benefit headroom, not an invented historical failure. Assessment-only requests may report uncertainty without a candidate. Mechanical maintenance keeps its short path. After a repair candidate, rerun the red case unchanged, protect existing behavior, and check fresh cases before broadening the claim.
+For new capabilities, run an acceptance case and observe the unmet requirement. For optimization, measure a shortfall against a justified goal under matched conditions. Neither requires a historical incident. If already satisfied, investigate or keep the baseline. Assessment-only requests may report uncertainty without a candidate. Mechanical maintenance keeps its short path. For every behavioral edit rerun the red case unchanged, protect existing behavior and verify independent transfer.
 
 ## Acceptance and failure checks
 

@@ -35,6 +35,23 @@ function evidenceStatus(refs, root) {
   return { valid: true };
 }
 
+// Validate recorded provenance. The coordinator still reviews transcripts and grades the actual decisions.
+function readerFailure(regression, run, originalRun, root, candidate) {
+  if (!text(run?.reader_id) || run.reader_id.trim() === regression.author_id.trim() || run.blind !== true)
+    return 'Require a fresh independent reader without the answer key or author context.';
+  if (!evidenceStatus([run.version, run.transcript], root).valid ||
+      run.inputs_sha256 !== regression.inputs.sha256)
+    return 'Provide the recorded skill version, transcript and matching frozen reader inputs.';
+  if (!candidate) {
+    if (run.version.sha256 !== regression.original.sha256 || run.verdict !== 'fail')
+      return 'The original reader must actually miss the requirement. Diagnose a pass or keep the original.';
+  } else if (run.verdict !== 'pass' || run.reader_id.trim() === originalRun?.reader_id?.trim?.() ||
+             run.version.sha256.toLowerCase() === regression.original.sha256.toLowerCase() ||
+             run.transcript.sha256.toLowerCase() === originalRun?.transcript?.sha256?.toLowerCase?.()) {
+    return 'Require a separate reader and transcript demonstrating success on the revised skill.';
+  }
+}
+
 function checkCompletion(contract, assessment, root, contractDigest, { beforeEdit = false } = {}) {
   root = fs.realpathSync(root);
   const errors = [];
@@ -71,12 +88,25 @@ function checkCompletion(contract, assessment, root, contractDigest, { beforeEdi
   // before editing; candidate rejection cannot substitute for outcome resolution.
   const objective = contract.objective;
   const baselineRedId = objective?.baseline_red_check;
-  if (beforeEdit || baselineRedId !== undefined) {
+  const retainingEdit = contract.scope === 'behavioral' && assessment.candidate_decision === 'retain_candidate' && !beforeEdit;
+  const regression = objective?.regression;
+  if (beforeEdit || retainingEdit || baselineRedId !== undefined || regression !== undefined) {
+    if (!['agent', 'executable'].includes(regression?.method))
+      errors.push('Specify regression.method as agent for model decisions or executable for direct program behavior.');
+    if (regression?.method === 'agent' && (!text(regression.author_id) ||
+        !evidenceStatus([regression.inputs, regression.original], root).valid))
+      errors.push('Freeze author_id, reader inputs and the original skill version before agent trials.');
     const executionChecks = (list(requirements) ? requirements : []).filter(r => r?.kind === 'behavioral_execution');
-    if (objective?.kind !== 'repair' || !text(baselineRedId) ||
+    if (!text(baselineRedId) ||
         !executionChecks.some(r => r.id === baselineRedId) ||
         !executionChecks.some(r => r.id !== baselineRedId))
-      errors.push('A repair needs a separate baseline-red check of kind behavioral_execution.');
+      errors.push('A behavioral edit needs a separate baseline-red check of kind behavioral_execution.');
+    if (!text(regression?.green_check) || regression.green_check === baselineRedId ||
+        !executionChecks.some(r => r.id === regression.green_check))
+      errors.push('Declare a separate green execution check.');
+    if (![regression?.rule, regression?.variant, regression?.boundary].every(text) ||
+        !evidenceStatus([regression?.suite], root).valid)
+      errors.push('Freeze a valid regression suite, behavior rule, independent variant and boundary.');
   }
   if (objective !== undefined) {
     if (!objective || !['repair', 'enhancement', 'suggestion'].includes(objective.kind))
@@ -164,13 +194,32 @@ function checkCompletion(contract, assessment, root, contractDigest, { beforeEdi
     if (!check || check.status !== 'pass') reason = check ? 'Check is ' + check.status + '.' : 'Required check was omitted.';
     else if (requirement.id === baselineRedId && check.observation !== 'target_failure_before_edit')
       reason = 'The baseline test must fail for the reported behavior before editing.';
-    else if (objective?.kind === 'repair' && parentChecks.has(requirement.id) && check.observation === 'target_failure_before_edit')
-      reason = 'A parent judgment needs evidence of the retained result. This judgment records the original failure.';
+    else if (requirement.id === baselineRedId &&
+        (check.generalization_review !== 'pass' || check.suite_sha256 !== regression.suite.sha256))
+      reason = 'Review generalization and verify the original failed the frozen suite.';
+    else if (requirement.id !== baselineRedId && check.observation === 'target_failure_before_edit' &&
+        (retainingEdit || parentChecks.has(requirement.id)))
+      reason = 'The original failure cannot establish a retained outcome.';
+    else if (retainingEdit && requirement.id === regression.green_check) {
+      if (check.suite_sha256 !== regression.suite.sha256 || check.replay !== 'pass' ||
+          check.transfer !== 'pass' || check.boundary !== 'pass')
+        reason = 'Pass the frozen replay, independent transfer and boundary cases.';
+      else if (typeof check.refactored !== 'boolean' || (check.refactored &&
+          (!evidenceStatus(check.before_refactor, root).valid ||
+           check.before_refactor.some(ref => check.evidence?.some(final => final.sha256 === ref.sha256)))))
+        reason = 'Declare refactoring and supply separate green evidence from before any refactor.';
+    }
     else if (objective && ['repair', 'enhancement'].includes(objective.kind) && requirement.id === objective.outcome_check &&
       !(check.resolution === 'resolved' || (objective.kind === 'repair' && check.resolution === 'disproven')))
       reason = 'Required outcome lacks an explicit resolved' + (objective.kind === 'repair' ? '/disproven' : '') + ' disposition; finishing an experiment is not resolution.';
-    else if (requirement.kind !== 'deliverable' && check.qualification !== 'qualified') reason = 'A favorable judgment lacks qualified measurement.';
-    else {
+    if (!reason && regression?.method === 'agent' &&
+        (requirement.id === baselineRedId || (retainingEdit && requirement.id === regression.green_check))) {
+      reason = readerFailure(regression, check.run, judgments.get(baselineRedId)?.run, root,
+        requirement.id === regression.green_check);
+    }
+    if (!reason && requirement.kind !== 'deliverable' && check.qualification !== 'qualified')
+      reason = 'A favorable judgment lacks qualified measurement.';
+    if (!reason) {
       const evidence = evidenceStatus(check.evidence, root);
       if (!evidence.valid) reason = evidence.reason;
     }

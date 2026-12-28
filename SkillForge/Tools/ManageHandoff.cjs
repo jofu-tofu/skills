@@ -39,12 +39,12 @@ function readHandoff(file) {
 }
 
 function checkPhase(root, state, contract, digest) {
-  if (contract.objective?.kind !== 'repair' || state.phase === 'baseline') return;
-  if (!state.preEditAssessment) throw Error('Save a passing before-edit assessment before handing off a repair beyond baseline.');
+  if (state.workflow !== 'update' || contract.scope !== 'behavioral' || state.phase === 'baseline') return;
+  if (!state.preEditAssessment) throw Error('Save a passing before-edit assessment before handing off a behavioral update beyond baseline.');
   const assessment = JSON.parse(verifyArtifact(root, state.preEditAssessment));
   const result = checkCompletion(contract, assessment, root, digest, { beforeEdit: true });
   if (!result.valid || result.task_status !== 'complete')
-    throw Error('The before-edit check must pass before handing off a repair beyond baseline.');
+    throw Error('The before-edit check must pass before handing off a behavioral update beyond baseline.');
 }
 
 function validateContract(root, workflow, contract, digest) {

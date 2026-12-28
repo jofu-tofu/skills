@@ -34,15 +34,17 @@ function fixture(t, workflow = 'update') {
   const spec = {
     schema_version: 1, scope: repair ? 'behavioral' : 'design_only', requested_result: request,
     scope_basis: { ...source, quote: request }, required_checks: checks,
-    ...(repair ? { objective: { kind: 'repair', outcome_check: 'outcome', baseline_red_check: 'baseline-red' } } : {}),
+    ...(repair ? { objective: { kind: 'repair', outcome_check: 'outcome', baseline_red_check: 'baseline-red',
+      regression: {method:'executable', suite:evidence, rule:'Flag missing totals', variant:'Different currency', boundary:'Qualitative comparison', green_check:'execution'} } } : {}),
   };
   const contract = write('contract.json', spec);
   const assessment = (red, result = 'pass') => ({
     schema_version: 1, contract_sha256: contract.sha256, candidate_decision: 'retain_candidate',
     checks: checks.map(({ id }) => ({
       id, status: id === 'outcome' ? result : 'pass', qualification: 'qualified', evidence: [evidence],
+      ...(id === 'execution' ? {suite_sha256:evidence.sha256, replay:'pass', transfer:'pass', boundary:'pass', refactored:false} : {}),
       ...(id === 'outcome' ? { resolution: 'resolved' } : {}),
-      ...(id === 'baseline-red' ? { observation: red } : {}),
+      ...(id === 'baseline-red' ? { observation: red, generalization_review:'pass', suite_sha256:evidence.sha256 } : {}),
     })), actions: [], blockers: [],
   });
   function call(command, arg, extra) {
@@ -180,4 +182,13 @@ test('both authoring workflows close a handoff after task completion', () => {
     const body = fs.readFileSync(path.join(__dirname, '..', 'Workflows', workflow + '.md'), 'utf8');
     assert.match(body, /finish any handoff after task completion/);
   }
+});
+
+test('a trigger enhancement cannot advance to draft without native baseline evidence', t => {
+  const f = fixture(t);
+  const contract = JSON.parse(fs.readFileSync(path.join(f.dir,'contract.json'),'utf8'));
+  contract.objective = {kind:'enhancement', outcome_check:'outcome'};
+  contract.requested_result = 'Recognize indirect requests for review';
+  f.write('contract.json',contract);
+  assert.notEqual(f.checkpoint({phase:'draft'}).code,0);
 });

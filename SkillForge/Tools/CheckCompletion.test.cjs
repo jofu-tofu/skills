@@ -23,7 +23,7 @@ function fixture(t, scope = 'behavioral') {
   const kinds = scope === 'behavioral' ? ['outcome', 'behavioral_execution', 'preservation'] : ['deliverable'];
   const contract = { schema_version: 1, scope, requested_result: request, scope_basis: basis,
     required_checks: kinds.map((kind, i) => ({ id: 'R' + i, kind, description: kind })) };
-  const assessment = { schema_version: 1, candidate_decision: 'retain_candidate', checks: kinds.map((kind, i) =>
+  const assessment = { schema_version: 1, candidate_decision: 'retain_baseline', checks: kinds.map((kind, i) =>
     ({ id: 'R' + i, status: 'pass', qualification: 'qualified', evidence: [proof] })), actions: [], blockers: [] };
   function run() {
     const body = JSON.stringify(contract, null, 2);
@@ -257,12 +257,16 @@ test('CLI preserves absolute input paths', t => {
 test('an observed failure on the old version cannot also prove a portfolio outcome', t => {
   const f = broadFixture(t);
   f.contract.objective = { kind: 'repair', outcome_check: 'R0', baseline_red_check: 'red' };
+  f.assessment.candidate_decision = 'retain_candidate';
+  f.contract.objective.regression = {method:'executable', suite:f.evidence('cases.txt','Export CSV, TSV, preview'), rule:'Preserve rows', variant:'TSV', boundary:'Preview', green_check:'R1'};
+  const suite_sha256 = f.contract.objective.regression.suite.sha256;
+  Object.assign(f.assessment.checks[1], {suite_sha256, replay:'pass', transfer:'pass', boundary:'pass', refactored:false});
   f.contract.required_checks.push({ id: 'red', kind: 'behavioral_execution', description: 'Old export lost a record' });
   f.inventory.targets[0].families[2].outcomes[0].check_id = 'red';
   f.bindInventory();
   f.assessment.checks.find(c => c.id === 'R0').resolution = 'resolved';
   f.assessment.checks.push({ id: 'red', status: 'pass', qualification: 'qualified',
-    observation: 'target_failure_before_edit', evidence: [f.evidence('baseline.txt', 'Export lost one record.')] });
+    observation: 'target_failure_before_edit', suite_sha256, generalization_review:'pass', evidence: [f.evidence('baseline.txt', 'Export lost one record.')] });
   assert.equal(f.run().code, 2);
 });
 
@@ -270,10 +274,14 @@ test('a separate parent judgment still needs more than an observation of the old
   const f = broadFixture(t);
   const proof = f.evidence('comparison.txt', 'Original export lost one record. Candidate export preserved it.');
   f.contract.objective = { kind: 'repair', outcome_check: 'R0', baseline_red_check: 'red' };
+  f.assessment.candidate_decision = 'retain_candidate';
+  f.contract.objective.regression = {method:'executable', suite:f.evidence('cases.txt','Export CSV, TSV, preview'), rule:'Preserve rows', variant:'TSV', boundary:'Preview', green_check:'R1'};
+  const suite_sha256 = f.contract.objective.regression.suite.sha256;
+  Object.assign(f.assessment.checks[1], {suite_sha256, replay:'pass', transfer:'pass', boundary:'pass', refactored:false});
   f.contract.required_checks.push({ id: 'red', kind: 'behavioral_execution', description: 'Original export loses a record' });
   f.assessment.checks.find(c => c.id === 'R0').resolution = 'resolved';
   f.assessment.checks.push({ id: 'red', status: 'pass', qualification: 'qualified',
-    observation: 'target_failure_before_edit', evidence: [proof] });
+    observation: 'target_failure_before_edit', suite_sha256, generalization_review:'pass', evidence: [proof] });
   const parent = f.assessment.checks.find(c => c.id === 'export');
   parent.observation = 'target_failure_before_edit';
   parent.evidence = [proof];
