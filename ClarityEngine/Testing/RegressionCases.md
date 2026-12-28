@@ -276,3 +276,9 @@ See the synthetic [cases](../Improvements/SessionOutcomes/Explanation/cases.md),
 ## Case 12: Incomplete review evidence
 
 Use the current [panel scenarios](PanelScenarios.md), retaining all ten original checkpoint IDs and the [frozen reference](../Improvements/SessionOutcomes/Panel/reference.md). The [content-consolidation record](Consolidation.md) documents matched coverage and token checks; the [original fixtures](../Improvements/SessionOutcomes/Panel/cases-v2.md) and [historical comparison](../Improvements/SessionOutcomes/Panel/report.md) remain available for exact replay. Exercise planned versus completed reviewer bookkeeping through the final readiness report. Missing, empty or old reports must not silently shrink the required panel. Reject stale findings before scoring. Preserve current valid results, intentional small panels and defect precedence. A missing intended audience Reader blocks aggregate comprehension Pass; repair selects one Reader per intended audience. These recorded-evidence trials do not replace a live orchestration test.
+
+## Case 13 — Can the prose stand without its labels?
+
+Give a fresh writer only the style guide and this task. “Name a quick self-check you can perform before handoff without another reviewer. Rewrite this memo in one or two sentences. Upload delayed. Cause. Network interrupted. Next step. Retry after reconnection.”
+
+Ask an independent reader what delayed the upload and when to retry. Fail if they need the labels to infer the connection or the writer cannot recover the check of reading the prose without its headings. In a second memo use “Export incomplete. Page two absent. Reason unknown.” Fail if the writer invents the cause. Preserve the separate instruction ‘Select “Try again”.’ verbatim. Allow equivalent prose. Score the self-check separately from whether the copy was already readable.
