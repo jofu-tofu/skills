@@ -2,7 +2,7 @@
 
 When the changed scope includes these companion skills, run their compatible native tests in one Bun invocation from the shared skills repository root:
 
-```powershell
+```bash
 bun test ./Prompting/Tools/RenderTemplate.test.ts ./Prompting/Tools/ValidateTemplate.test.ts ./ClarityEngine/Tools/MeasureDraft.test.ts ./ClarityEngine/Tools/ScorePlainness.test.ts ./WebDesign/Tools/VerifyDesign.test.ts
 ```
 

@@ -14,10 +14,10 @@ Use this skill to make agents Obsidian-native rather than markdown-generic. It f
 ## Vault Location
 
 ```
-Path: C:\Users\fujos\Obsidian
+Path: ~/Obsidian   (Windows: C:\Users\fujos\Obsidian)
 ```
 
-PAI has direct read/write access.
+PAI has direct read/write access. If the vault is not on this machine, ask for its location instead of creating one.
 
 ## Working Stance
 
@@ -97,7 +97,7 @@ User: "This is the decision; promote it"
 ## Quick Reference
 
 ```
-VAULT:       C:\Users\fujos\Obsidian
+VAULT:       ~/Obsidian
 
 LINKS:       [[Note]] | [[Note|Alias]] | [[Note#Heading]] | [[Note#^block]]
 EMBEDS:      ![[Note]] | ![[Note#Heading]] | ![[Note#^block]]
